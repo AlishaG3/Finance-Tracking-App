@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinanceFlow - Create Account</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <span>Loading...</span>
+  </div>
+  
+  <div class="container">
+    <div class="signup-wrapper">
+      <div class="signup-card">
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"></path>
+            <path d="m19 9-5 5-4-4-3 3"></path>
+          </svg>
+          <span>FinanceFlow</span>
+        </div>
+        
+        <h1>Create Account</h1>
+        <p class="subtitle">Join FinanceFlow today</p>
+        
+        <form id="signupForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" placeholder="John" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" placeholder="Doe" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-container">
+              <input type="password" id="password" placeholder="Create a password" required>
+              <button type="button" class="password-toggle" id="togglePassword">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="password-container">
+              <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+              <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div id="errorMessage" class="error-message"></div>
+          
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+        
+        <div class="footer">
+          Already have an account? <a href="index.html">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    // Import the functions you need from the SDKs
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAPgTkRSRIX4oV7KVAuQy6BAxuL_FUy5fg",
+      authDomain: "financeflow-7c56f.firebaseapp.com",
+      projectId: "financeflow-7c56f",
+      storageBucket: "financeflow-7c56f.firebasestorage.app",
+      messagingSenderId: "346056971752",
+      appId: "1:346056971752:web:05046597fee7d98cd4c05d",
+      measurementId: "G-XZCX46G32L"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // DOM elements
+    const signupForm = document.getElementById('signupForm');
+    const firstNameInput = document.getElementById('firstName');
+    const lastNameInput = document.getElementById('lastName');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const errorMessageElement = document.getElementById('errorMessage');
+    const togglePasswordButton = document.getElementById('togglePassword');
+    const toggleConfirmPasswordButton = document.getElementById('toggleConfirmPassword');
+    const loadingElement = document.getElementById('loading');
+    let signingInProgress = false;
+    // Check if user is already logged in
+    onAuthStateChanged(auth, (user) => {
+      if (user && !signingInProgress) {
+        // User is signed in, redirect to dashboard
+        window.location.href = 'dashboard.html';
+      } else {
+        // Hide loading screen
+        loadingElement.style.display = 'none';
+      }
+    });
+
+    // Toggle password visibility
+    togglePasswordButton.addEventListener('click', () => {
+      const type = passwordInput.type === 'password' ? 'text' : 'password';
+      passwordInput.type = type;
+      
+      // Update the eye icon
+      if (type === 'text') {
+        togglePasswordButton.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+            <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+            <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+            <line x1="2" x2="22" y1="2" y2="22"></line>
+          </svg>
+        `;
+      } else {
+        togglePasswordButton.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        `;
+      }
+    });
+
+    toggleConfirmPasswordButton.addEventListener('click', () => {
+      const type = confirmPasswordInput.type === 'password' ? 'text' : 'password';
+      confirmPasswordInput.type = type;
+      
+      // Update the eye icon
+      if (type === 'text') {
+        toggleConfirmPasswordButton.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+            <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+            <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+            <line x1="2" x2="22" y1="2" y2="22"></line>
+          </svg>
+        `;
+      } else {
+        toggleConfirmPasswordButton.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        `;
+      }
+    });
+
+    // Signup form submission
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      signingInProgress = true;
+      const firstName = firstNameInput.value.trim();
+      const lastName = lastNameInput.value.trim();
+      console.log("First Name:", firstName);
+      console.log("Last Name:", lastName);
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+      
+      // Clear previous error
+      errorMessageElement.textContent = '';
+      
+      // Validate passwords match
+      if (password !== confirmPassword) {
+        errorMessageElement.textContent = "Passwords don't match";
+        errorMessageElement.style.display = 'block';
+        return;
+      }
+      
+      try {
+        // Show loading
+        loadingElement.style.display = 'flex';
+        
+        // Create user with email and password
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+        console.log("User created:", user);
+        // Update profile with display name
+        await updateProfile(user, {
+          displayName: `${firstName} ${lastName}`
+        });
+        
+        // Get current timestamp
+        const now = new Date();
+        
+        // Store user data in Firestore with all required fields
+        await setDoc(doc(db, "users", user.uid), {
+          displayName: `${firstName} ${lastName}`,
+          firstName,
+          lastName,
+          email,
+          createdAt: serverTimestamp(),
+        });
+        console.log("User data stored in Firestore:", {
+          firstName,
+          lastName,
+          email,
+          createdAt: now
+        });
+        // Redirect to dashboard
+        window.location.href = 'dashboard.html';
+      } catch (error) {
+        // Hide loading
+        loadingElement.style.display = 'none';
+        
+        // Display error message
+        errorMessageElement.textContent = error.message;
+        errorMessageElement.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

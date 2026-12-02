@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceFlow - Transactions</title>
+    <link rel="stylesheet" href="transactions.css">
+    <script src="https://kit.fontawesome.com/f6311cd755.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Sidebar navigation -->
+    <div class="sidebar" id="sidebar">
+        <a href="dashboard.html" class="logo">
+            FinanceFlow
+        </a>
+        
+        <a href="dashboard.html" class="menu-item" id="dashboard-link">
+            <div class="menu-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+            </div>
+            <span class="menu-item-text">Dashboard</span>
+        </a>
+        
+        <a href="#" class="menu-item active" id="transactions-link">
+            <div class="menu-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+            </div>
+            <span class="menu-item-text">Transactions</span>
+        </a>
+        
+        <a href="analytics.html" class="menu-item" id="analytics-link">
+            <div class="menu-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"></path>
+                    <path d="m19 9-5 5-4-4-3 3"></path>
+                </svg>
+            </div>
+            <span class="menu-item-text">Analytics</span>
+        </a>
+        
+        <a href="settings.html" class="menu-item" id="settings-link">
+            <div class="menu-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </div>
+            <span class="menu-item-text">Settings</span>
+        </a>
+    </div>
+    
+    <!-- Main content area -->
+    <div class="main-content">
+        <!-- Header with title -->
+        <div class="header">
+            <div>
+                <h1 class="header-title">Transactions</h1>
+                <p class="header-subtitle">Manage your income and expenses</p>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn-primary" id="addTransactionBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Add Transaction
+                </button>
+                <button class="logout-btn" id="logoutBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: -3px;">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Log Out
+                </button>
+            </div>
+        </div>
+        
+        <!-- Transactions list -->
+        <div class="transactions-container">
+            <div class="transactions-header">
+                <h2 class="transactions-title">Recent Transactions</h2>
+                
+                <div class="search-filter-container">
+                    <div class="filter-search-row">
+                        <!-- Filter Buttons -->
+                        <div class="filter-buttons">
+                            <!-- Category Filter -->
+                            <div class="filter-container">
+                                <button class="filter-btn" id="categoryFilterBtn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path>
+                                    </svg>
+                                    Category
+                                </button>
+                                
+                                <div class="filter-dropdown" id="categoryFilterDropdown">
+                                    <h3 class="filter-section-title">Select Categories</h3>
+                                    <div class="filter-options" id="categoryFilterOptions">
+                                        <!-- Categories will be loaded here -->
+                                    </div>
+                                    <div class="filter-actions">
+                                        <button class="filter-clear" id="clearCategoryFilter">Clear</button>
+                                        <button class="filter-apply" id="applyCategoryFilter">Apply</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Transaction Type Filter -->
+                            <div class="filter-container">
+                                <button class="filter-btn" id="typeFilterBtn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2v20"></path>
+                                        <path d="m17 5-5-3-5 3"></path>
+                                        <path d="m17 19-5 3-5-3"></path>
+                                    </svg>
+                                    Type
+                                </button>
+                                
+                                <div class="filter-dropdown" id="typeFilterDropdown">
+                                    <h3 class="filter-section-title">Select Transaction Type</h3>
+                                    <div class="filter-options">
+                                        <div class="filter-option" data-type="Income">Income</div>
+                                        <div class="filter-option" data-type="Expense">Expense</div>
+                                    </div>
+                                    <div class="filter-actions">
+                                        <button class="filter-clear" id="clearTypeFilter">Clear</button>
+                                        <button class="filter-apply" id="applyTypeFilter">Apply</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Date Filter -->
+                            <div class="filter-container">
+                                <button class="filter-btn" id="dateFilterBtn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                    Date
+                                </button>
+                                
+                                <div class="filter-dropdown" id="dateFilterDropdown">
+                                    <h3 class="filter-section-title">Select Date Range</h3>
+                                    <div class="filter-date-inputs">
+                                        <div>
+                                            <div class="filter-date-label">Start Date</div>
+                                            <input type="date" class="filter-date-input" id="startDate" placeholder="Start Date">
+                                        </div>
+                                        <div>
+                                            <div class="filter-date-label">End Date</div>
+                                            <input type="date" class="filter-date-input" id="endDate" placeholder="End Date">
+                                        </div>
+                                    </div>
+                                    <div class="filter-actions">
+                                        <button class="filter-clear" id="clearDateFilter">Clear</button>
+                                        <button class="filter-apply" id="applyDateFilter">Apply</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Amount Filter -->
+                            <div class="filter-container">
+                                <button class="filter-btn" id="amountFilterBtn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                    </svg>
+                                    Amount
+                                </button>
+                                
+                                <div class="filter-dropdown" id="amountFilterDropdown">
+                                    <h3 class="filter-section-title">Select Amount Range</h3>
+                                    <div class="filter-amount-inputs">
+                                        <div>
+                                            <div class="filter-date-label">Minimum</div>
+                                            <input type="number" class="filter-amount-input" id="minAmount" placeholder="Min" min="0" step="0.01">
+                                        </div>
+                                        <div>
+                                            <div class="filter-date-label">Maximum</div>
+                                            <input type="number" class="filter-amount-input" id="maxAmount" placeholder="Max" min="0" step="0.01">
+                                        </div>
+                                    </div>
+                                    <div class="filter-actions">
+                                        <button class="filter-clear" id="clearAmountFilter">Clear</button>
+                                        <button class="filter-apply" id="applyAmountFilter">Apply</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Search Input -->
+                        <div class="search-container">
+                            <div class="search-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </div>
+                            <input type="text" class="search-input" id="searchTransactions" placeholder="Search transactions...">
+                        </div>
+                    </div>
+                    
+                    <!-- Active Filters Display -->
+                    <div class="active-filters" id="activeFilters"></div>
+                </div>
+            </div>
+            
+            <div id="transactionsContent">
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+                        <!-- Transactions will be loaded here -->
+                    </tbody>
+                </table>
+                
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be generated here -->
+                </div>
+                
+                <!-- Empty state (shown when no transactions) -->
+                <div class="empty-state" id="emptyState">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                        <line x1="2" y1="10" x2="22" y2="10"></line>
+                    </svg>
+                    <h3 class="empty-state-title">No transactions yet</h3>
+                    <p class="empty-state-description">Start tracking your finances by adding your first transaction.</p>
+                    <button id="emptyStateAddBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Transaction
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Transaction Modal -->
+    <div class="modal-overlay" id="addTransactionModal">
+        <div class="modal">
+            <h2 class="modal-title">Add New Transaction</h2>
+            <div class="modal-content">
+                <form id="addTransactionForm">
+                    <!-- Transaction Type -->
+                    <div class="form-group">
+                        <label class="form-label">Transaction Type</label>
+                        <div class="transaction-type-options">
+                            <div class="transaction-type-option income" data-type="Income">Income</div>
+                            <div class="transaction-type-option expense" data-type="Expense">Expense</div>
+                        </div>
+                        <input type="hidden" id="transactionType" value="">
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label class="form-label" for="description">Description</label>
+                        <input type="text" id="description" class="form-input" placeholder="Enter description" required>
+                    </div>
+                    
+                    <!-- Amount -->
+                    <div class="form-group">
+                        <label class="form-label" for="amount">Amount</label>
+                        <input type="number" id="amount" class="form-input" placeholder="Enter amount" step="0.01" min="0.01" required>
+                    </div>
+                    
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label class="form-label" for="category">Category</label>
+                        <select id="category" class="form-select" required>
+                            <option value="" disabled selected>Select Category</option>
+                            <!-- Categories will be loaded here -->
+                        </select>
+                    </div>
+                    
+                    <!-- New Category -->
+                    <div class="form-group">
+                        <button type="button" id="addCategoryBtn" class="btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add New Category
+                        </button>
+                    </div>
+                    
+                    <!-- Date -->
+                    <div class="form-group">
+                        <label class="form-label" for="date">Date</label>
+                        <input type="date" id="date" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelAddTransaction">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Category Modal -->
+    <div class="modal-overlay" id="addCategoryModal">
+        <div class="modal">
+            <h2 class="modal-title">Add New Category</h2>
+            <div class="modal-content">
+                <form id="addCategoryForm">
+                    <div class="form-group">
+                        <label class="form-label" for="newCategoryName">Category Name</label>
+                        <input type="text" id="newCategoryName" class="form-input" placeholder="Enter category name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Category Type</label>
+                        <div class="transaction-type-options">
+                            <div class="transaction-type-option income" data-type="Income">Income</div>
+                            <div class="transaction-type-option expense" data-type="Expense">Expense</div>
+                        </div>
+                        <input type="hidden" id="newCategoryType" value="">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelAddCategory">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Category</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Edit Transaction Modal -->
+    <div class="modal-overlay" id="editTransactionModal">
+        <div class="modal">
+            <h2 class="modal-title">Edit Transaction</h2>
+            <div class="modal-content">
+                <form id="editTransactionForm">
+                    <input type="hidden" id="editTransactionId">
+                    
+                    <!-- Transaction Type -->
+                    <div class="form-group">
+                        <label class="form-label">Transaction Type</label>
+                        <div class="transaction-type-options">
+                            <div class="transaction-type-option income" data-type="Income" id="editTypeIncome">Income</div>
+                            <div class="transaction-type-option expense" data-type="Expense" id="editTypeExpense">Expense</div>
+                        </div>
+                        <input type="hidden" id="editTransactionType" value="">
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label class="form-label" for="editDescription">Description</label>
+                        <input type="text" id="editDescription" class="form-input" placeholder="Enter description" required>
+                    </div>
+                    
+                    <!-- Amount -->
+                    <div class="form-group">
+                        <label class="form-label" for="editAmount">Amount</label>
+                        <input type="number" id="editAmount" class="form-input" placeholder="Enter amount" step="0.01" min="0.01" required>
+                    </div>
+                    
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label class="form-label" for="editCategory">Category</label>
+                        <select id="editCategory" class="form-select" required>
+                            <option value="" disabled>Select Category</option>
+                            <!-- Categories will be loaded here -->
+                        </select>
+                    </div>
+                    
+                    <!-- Date -->
+                    <div class="form-group">
+                        <label class="form-label" for="editDate">Date</label>
+                        <input type="date" id="editDate" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelEditTransaction">Cancel</button>
+                        <button type="submit" class="btn-primary">Update Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteConfirmModal">
+        <div class="modal">
+            <h2 class="modal-title">Confirm Delete</h2>
+            <p class="modal-content">Are you sure you want to delete this transaction? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelDelete">Cancel</button>
+                <button class="btn-danger" id="confirmDelete">Delete</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Logout confirmation modal -->
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal">
+            <h2 class="modal-title">Confirm Logout</h2>
+            <p class="modal-content">Are you sure you want to log out of your account?</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelLogout">Cancel</button>
+                <button class="btn-danger" id="confirmLogout">Log Out</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import Firebase SDK
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            getDocs, 
+            getDoc,
+            doc, 
+            deleteDoc, 
+            updateDoc, 
+            query, 
+            where, 
+            orderBy,
+            Timestamp 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAPgTkRSRIX4oV7KVAuQy6BAxuL_FUy5fg",
+            authDomain: "financeflow-7c56f.firebaseapp.com",
+            projectId: "financeflow-7c56f",
+            storageBucket: "financeflow-7c56f.firebasestorage.app",
+            messagingSenderId: "346056971752",
+            appId: "1:346056971752:web:05046597fee7d98cd4c05d",
+            measurementId: "G-XZCX46G32L"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // DOM Elements
+        const addTransactionBtn = document.getElementById('addTransactionBtn');
+        const emptyStateAddBtn = document.getElementById('emptyStateAddBtn');
+        const addTransactionModal = document.getElementById('addTransactionModal');
+        const addTransactionForm = document.getElementById('addTransactionForm');
+        const cancelAddTransactionBtn = document.getElementById('cancelAddTransaction');
+        const transactionTypeOptions = document.querySelectorAll('#addTransactionForm .transaction-type-option');
+        const transactionTypeInput = document.getElementById('transactionType');
+        const categorySelect = document.getElementById('category');
+        const addCategoryBtn = document.getElementById('addCategoryBtn');
+        const addCategoryModal = document.getElementById('addCategoryModal');
+        const addCategoryForm = document.getElementById('addCategoryForm');
+        const cancelAddCategoryBtn = document.getElementById('cancelAddCategory');
+        const newCategoryTypeOptions = document.querySelectorAll('#addCategoryForm .transaction-type-option');
+        const newCategoryTypeInput = document.getElementById('newCategoryType');
+        const transactionsTableBody = document.getElementById('transactionsTableBody');
+        const searchInput = document.getElementById('searchTransactions');
+        const deleteConfirmModal = document.getElementById('deleteConfirmModal');
+        const cancelDeleteBtn = document.getElementById('cancelDelete');
+        const confirmDeleteBtn = document.getElementById('confirmDelete');
+        const editTransactionModal = document.getElementById('editTransactionModal');
+        const editTransactionForm = document.getElementById('editTransactionForm');
+        const cancelEditTransactionBtn = document.getElementById('cancelEditTransaction');
+        const editTransactionTypeOptions = document.querySelectorAll('#editTransactionForm .transaction-type-option');
+        const editTransactionTypeInput = document.getElementById('editTransactionType');
+        const editCategorySelect = document.getElementById('editCategory');
+        const emptyState = document.getElementById('emptyState');
+        const transactionsTable = document.querySelector('.transactions-table');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const logoutModal = document.getElementById('logoutModal');
+        const cancelLogoutBtn = document.getElementById('cancelLogout');
+        const confirmLogoutBtn = document.getElementById('confirmLogout');
+        const paginationContainer = document.getElementById('pagination');
+        
+        // Filter elements
+        const categoryFilterBtn = document.getElementById('categoryFilterBtn');
+        const typeFilterBtn = document.getElementById('typeFilterBtn');
+        const dateFilterBtn = document.getElementById('dateFilterBtn');
+        const amountFilterBtn = document.getElementById('amountFilterBtn');
+        
+        const categoryFilterDropdown = document.getElementById('categoryFilterDropdown');
+        const typeFilterDropdown = document.getElementById('typeFilterDropdown');
+        const dateFilterDropdown = document.getElementById('dateFilterDropdown');
+        const amountFilterDropdown = document.getElementById('amountFilterDropdown');
+        
+        const categoryFilterOptions = document.getElementById('categoryFilterOptions');
+        const typeFilterOptions = document.querySelectorAll('#typeFilterDropdown .filter-option');
+        
+        const startDateInput = document.getElementById('startDate');
+        const endDateInput = document.getElementById('endDate');
+        const minAmountInput = document.getElementById('minAmount');
+        const maxAmountInput = document.getElementById('maxAmount');
+        
+        const clearCategoryFilterBtn = document.getElementById('clearCategoryFilter');
+        const clearTypeFilterBtn = document.getElementById('clearTypeFilter');
+        const clearDateFilterBtn = document.getElementById('clearDateFilter');
+        const clearAmountFilterBtn = document.getElementById('clearAmountFilter');
+        
+        const applyCategoryFilterBtn = document.getElementById('applyCategoryFilter');
+        const applyTypeFilterBtn = document.getElementById('applyTypeFilter');
+        const applyDateFilterBtn = document.getElementById('applyDateFilter');
+        const applyAmountFilterBtn = document.getElementById('applyAmountFilter');
+        
+        const activeFiltersContainer = document.getElementById('activeFilters');
+        
+        // Set today's date as default
+        document.getElementById('date').valueAsDate = new Date();
+        
+        // Initialize variables
+        let currentUser = null;
+        let transactionToDelete = null;
+        let allTransactions = [];
+        let allCategories = {
+            Income: [],
+            Expense: []
+        };
+        let activeFilters = {
+            categories: [],
+            types: [],
+            dateRange: { start: null, end: null },
+            amountRange: { min: null, max: null }
+        };
+        
+        // Pagination variables
+        let currentPage = 1;
+        let transactionsPerPage = 10;
+        let filteredTransactions = [];
+        
+        // Format date function
+        function formatDate(date) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(date).toLocaleDateString(undefined, options);
+        }
+        
+        // Format currency function
+        function formatCurrency(amount) {
+            return '$' + parseFloat(amount).toFixed(2);
+        }
+        
+        // Format date for input field
+        function formatDateForInput(date) {
+            const d = new Date(date);
+            let month = '' + (d.getMonth() + 1);
+            let day = '' + d.getDate();
+            const year = d.getFullYear();
+            
+            if (month.length < 2) month = '0' + month;
+            if (day.length < 2) day = '0' + day;
+            
+            return [year, month, day].join('-');
+        }
+        
+        // Check authentication state
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // User is signed in
+                currentUser = user;
+                
+                // Load categories and transactions
+                loadCategories();
+                loadTransactions();
+            } else {
+                // User is signed out, redirect to login
+                window.location.href = 'index.html';
+            }
+        });
+        
+        // Load categories from Firestore
+        async function loadCategories() {
+            try {
+                // Get all categories from Firestore
+                const categoriesRef = collection(db, "users", currentUser.uid, "categories");
+                const querySnapshot = await getDocs(categoriesRef);
+                
+                // Reset categories
+                allCategories = {
+                    Income: [],
+                    Expense: []
+                };
+                
+                // Process categories
+                querySnapshot.forEach((doc) => {
+                    const category = doc.data();
+                    category.id = doc.id;
+                    
+                    if (category.type === 'Income') {
+                        allCategories.Income.push(category);
+                    } else if (category.type === 'Expense') {
+                        allCategories.Expense.push(category);
+                    }
+                });
+                
+                // If no categories found, add default ones
+                if (allCategories.Income.length === 0 && allCategories.Expense.length === 0) {
+                    await addDefaultCategories();
+                }
+                
+                // Update filter category options
+                updateCategoryFilterOptions();
+            } catch (error) {
+                console.error("Error loading categories:", error);
+            }
+        }
+        
+        // Update category filter options
+        function updateCategoryFilterOptions() {
+            // Clear existing options
+            categoryFilterOptions.innerHTML = '';
+            
+            // Add income categories
+            allCategories.Income.forEach(category => {
+                const option = document.createElement('div');
+                option.className = 'filter-option';
+                option.dataset.category = category.id;
+                option.dataset.type = 'Income';
+                option.textContent = category.name;
+                categoryFilterOptions.appendChild(option);
+            });
+            
+            // Add expense categories
+            allCategories.Expense.forEach(category => {
+                const option = document.createElement('div');
+                option.className = 'filter-option';
+                option.dataset.category = category.id;
+                option.dataset.type = 'Expense';
+                option.textContent = category.name;
+                categoryFilterOptions.appendChild(option);
+            });
+            
+            // Add click event to category filter options
+            const categoryOptions = document.querySelectorAll('.filter-option[data-category]');
+            categoryOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    option.classList.toggle('selected');
+                });
+            });
+        }
+        
+        // Update category select based on transaction type
+        function updateCategorySelect(selectElement, transactionType) {
+            // Clear existing options except the placeholder
+            while (selectElement.options.length > 1) {
+                selectElement.remove(1);
+            }
+            
+            // Add categories to select based on transaction type
+            if (transactionType) {
+                const categories = transactionType === 'Income' ? allCategories.Income : allCategories.Expense;
+                
+                categories.forEach((category) => {
+                    const option = document.createElement('option');
+                    option.value = category.id;
+                    option.textContent = category.name;
+                    selectElement.appendChild(option);
+                });
+            }
+        }
+        
+        // Add default categories
+        async function addDefaultCategories() {
+            try {
+                const categoriesRef = collection(db, "users", currentUser.uid, "categories");
+                
+                // Default income categories
+                const defaultIncomeCategories = ['Salary', 'Freelance', 'Investments', 'Gifts', 'Other Income'];
+                
+                for (const categoryName of defaultIncomeCategories) {
+                    await addDoc(categoriesRef, {
+                        name: categoryName,
+                        type: 'Income',
+                        createdAt: Timestamp.now()
+                    });
+                }
+                
+                // Default expense categories
+                const defaultExpenseCategories = ['Food', 'Transportation', 'Housing', 'Entertainment', 'Utilities', 'Shopping', 'Other Expenses'];
+                
+                for (const categoryName of defaultExpenseCategories) {
+                    await addDoc(categoriesRef, {
+                        name: categoryName,
+                        type: 'Expense',
+                        createdAt: Timestamp.now()
+                    });
+                }
+                
+                // Reload categories
+                await loadCategories();
+            } catch (error) {
+                console.error("Error adding default categories:", error);
+            }
+        }
+        
+        // Load transactions from Firestore
+        async function loadTransactions() {
+            try {
+                // Clear existing transactions
+                transactionsTableBody.innerHTML = '';
+                
+                // Get transactions from Firestore
+                const transactionsRef = collection(db, "users", currentUser.uid, "transactions");
+                const q = query(transactionsRef, orderBy("date", "desc"));
+                const querySnapshot = await getDocs(q);
+                
+                // Store all transactions
+                allTransactions = [];
+                
+                // Check if there are any transactions
+                if (querySnapshot.empty) {
+                    // Show empty state
+                    emptyState.style.display = 'block';
+                    transactionsTable.style.display = 'none';
+                    paginationContainer.style.display = 'none';
+                } else {
+                    // Hide empty state
+                    emptyState.style.display = 'none';
+                    transactionsTable.style.display = 'table';
+                    
+                    // Add transactions to array
+                    querySnapshot.forEach((doc) => {
+                        const transaction = doc.data();
+                        transaction.id = doc.id;
+                        allTransactions.push(transaction);
+                    });
+                    
+                    // Apply filters if active
+                    if (hasActiveFilters()) {
+                        applyFilters();
+                    } else {
+                        // Display transactions with pagination
+                        filteredTransactions = [...allTransactions];
+                        displayTransactionsPage(currentPage);
+                    }
+                }
+            } catch (error) {
+                console.error("Error loading transactions:", error);
+            }
+        }
+        
+        // Display transactions for current page
+        function displayTransactionsPage(page) {
+            // Clear existing transactions
+            transactionsTableBody.innerHTML = '';
+            
+            // Calculate start and end index
+            const startIndex = (page - 1) * transactionsPerPage;
+            const endIndex = Math.min(startIndex + transactionsPerPage, filteredTransactions.length);
+            
+            // Get transactions for current page
+            const currentTransactions = filteredTransactions.slice(startIndex, endIndex);
+            
+            // Add transactions to table
+            currentTransactions.forEach(transaction => {
+                addTransactionToTable(transaction);
+            });
+            
+            // Update pagination
+            updatePagination();
+        }
+        
+        // Update pagination controls
+        function updatePagination() {
+            // Clear existing pagination
+            paginationContainer.innerHTML = '';
+            
+            // Calculate total pages
+            const totalPages = Math.ceil(filteredTransactions.length / transactionsPerPage);
+            
+            // Show/hide pagination based on number of transactions
+            if (filteredTransactions.length <= transactionsPerPage) {
+                paginationContainer.style.display = 'none';
+                return;
+            } else {
+                paginationContainer.style.display = 'flex';
+            }
+            
+            // Previous button
+            const prevButton = document.createElement('button');
+            prevButton.className = `pagination-btn ${currentPage === 1 ? 'disabled' : ''}`;
+            prevButton.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            `;
+            prevButton.disabled = currentPage === 1;
+            prevButton.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    displayTransactionsPage(currentPage);
+                }
+            });
+            paginationContainer.appendChild(prevButton);
+            
+            // Page numbers
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+            // Adjust start page if needed
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            // First page button if not visible
+            if (startPage > 1) {
+                const firstPageBtn = document.createElement('button');
+                firstPageBtn.className = 'pagination-btn';
+                firstPageBtn.textContent = '1';
+                firstPageBtn.addEventListener('click', () => {
+                    currentPage = 1;
+                    displayTransactionsPage(currentPage);
+                });
+                paginationContainer.appendChild(firstPageBtn);
+                
+                // Ellipsis if needed
+                if (startPage > 2) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.className = 'pagination-info';
+                    ellipsis.textContent = '...';
+                    paginationContainer.appendChild(ellipsis);
+                }
+            }
+            
+            // Page buttons
+            for (let i = startPage; i <= endPage; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `pagination-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    displayTransactionsPage(currentPage);
+                });
+                paginationContainer.appendChild(pageBtn);
+            }
+            
+            // Last page button if not visible
+            if (endPage < totalPages) {
+                // Ellipsis if needed
+                if (endPage < totalPages - 1) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.className = 'pagination-info';
+                    ellipsis.textContent = '...';
+                    paginationContainer.appendChild(ellipsis);
+                }
+                
+                const lastPageBtn = document.createElement('button');
+                lastPageBtn.className = 'pagination-btn';
+                lastPageBtn.textContent = totalPages;
+                lastPageBtn.addEventListener('click', () => {
+                    currentPage = totalPages;
+                    displayTransactionsPage(currentPage);
+                });
+                paginationContainer.appendChild(lastPageBtn);
+            }
+            
+            // Next button
+            const nextButton = document.createElement('button');
+            nextButton.className = `pagination-btn ${currentPage === totalPages ? 'disabled' : ''}`;
+            nextButton.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            `;
+            nextButton.disabled = currentPage === totalPages;
+            nextButton.addEventListener('click', () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    displayTransactionsPage(currentPage);
+                }
+            });
+            paginationContainer.appendChild(nextButton);
+            
+            // Display info about current page
+            const paginationInfo = document.createElement('div');
+            paginationInfo.className = 'pagination-info';
+            paginationInfo.textContent = `Showing ${startIndex + 1}-${Math.min(startIndex + transactionsPerPage, filteredTransactions.length)} of ${filteredTransactions.length}`;
+            paginationContainer.appendChild(paginationInfo);
+        }
+        
+        // Add transaction to table
+        function addTransactionToTable(transaction) {
+            const row = document.createElement('tr');
+            
+            // Format date
+            const date = transaction.date instanceof Timestamp 
+                ? transaction.date.toDate() 
+                : new Date(transaction.date);
+            
+            row.innerHTML = `
+                <td>${transaction.description}</td>
+                <td><span class="transaction-category">${transaction.categoryName}</span></td>
+                <td class="transaction-date">${formatDate(date)}</td>
+                <td class="transaction-amount ${transaction.type.toLowerCase()}">${transaction.type === 'Income' ? '+' : '-'} ${formatCurrency(transaction.amount)}</td>
+                <td class="transaction-actions">
+                    <button class="action-btn edit" data-id="${transaction.id}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </button>
+                    <button class="action-btn delete" data-id="${transaction.id}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 6h18"></path>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </button>
+                </td>
+            `;
+            
+            transactionsTableBody.appendChild(row);
+        }
+        
+        // Check if there are active filters
+        function hasActiveFilters() {
+            return (
+                activeFilters.categories.length > 0 ||
+                activeFilters.types.length > 0 ||
+                activeFilters.dateRange.start !== null ||
+                activeFilters.dateRange.end !== null ||
+                activeFilters.amountRange.min !== null ||
+                activeFilters.amountRange.max !== null
+            );
+        }
+        
+        // Apply filters to transactions
+        function applyFilters() {
+            // Filter transactions
+            filteredTransactions = allTransactions.filter(transaction => {
+                // Filter by category
+                if (activeFilters.categories.length > 0 && !activeFilters.categories.includes(transaction.categoryId)) {
+                    return false;
+                }
+                
+                // Filter by transaction type
+                if (activeFilters.types.length > 0 && !activeFilters.types.includes(transaction.type)) {
+                    return false;
+                }
+                
+                // Filter by date range
+                if (activeFilters.dateRange.start || activeFilters.dateRange.end) {
+                    const transactionDate = transaction.date instanceof Timestamp 
+                        ? transaction.date.toDate() 
+                        : new Date(transaction.date);
+                    
+                    if (activeFilters.dateRange.start) {
+                        const startDate = new Date(activeFilters.dateRange.start);
+                        startDate.setHours(0, 0, 0, 0);
+                        if (transactionDate < startDate) {
+                            return false;
+                        }
+                    }
+                    
+                    if (activeFilters.dateRange.end) {
+                        const endDate = new Date(activeFilters.dateRange.end);
+                        endDate.setHours(23, 59, 59, 999);
+                        if (transactionDate > endDate) {
+                            return false;
+                        }
+                    }
+                }
+                
+                // Filter by amount range
+                if (activeFilters.amountRange.min !== null && transaction.amount < activeFilters.amountRange.min) {
+                    return false;
+                }
+                
+                if (activeFilters.amountRange.max !== null && transaction.amount > activeFilters.amountRange.max) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Check if there are any filtered transactions
+            if (filteredTransactions.length === 0) {
+                // Show empty state with filter message
+                emptyState.style.display = 'block';
+                transactionsTable.style.display = 'none';
+                paginationContainer.style.display = 'none';
+                document.querySelector('.empty-state-title').textContent = 'No matching transactions';
+                document.querySelector('.empty-state-description').textContent = 'Try adjusting your filter criteria.';
+                document.getElementById('emptyStateAddBtn').style.display = 'none';
+            } else {
+                // Hide empty state
+                emptyState.style.display = 'none';
+                transactionsTable.style.display = 'table';
+                
+                // Reset to first page when applying filters
+                currentPage = 1;
+                
+                // Display transactions for current page
+                displayTransactionsPage(currentPage);
+            }
+            
+            // Update active filters display
+            updateActiveFiltersDisplay();
+        }
+        
+        // Update active filters display
+        function updateActiveFiltersDisplay() {
+            // Clear existing active filters
+            activeFiltersContainer.innerHTML = '';
+            
+            // If no active filters, hide the container
+            if (!hasActiveFilters()) {
+                activeFiltersContainer.style.display = 'none';
+                return;
+            }
+            
+            // Show the container
+            activeFiltersContainer.style.display = 'flex';
+            
+            // Add category filters
+            activeFilters.categories.forEach(categoryId => {
+                // Find category name
+                let categoryName = '';
+                let categoryType = '';
+                
+                // Check in income categories
+                const incomeCategory = allCategories.Income.find(cat => cat.id === categoryId);
+                if (incomeCategory) {
+                    categoryName = incomeCategory.name;
+                    categoryType = 'Income';
+                } else {
+                    // Check in expense categories
+                    const expenseCategory = allCategories.Expense.find(cat => cat.id === categoryId);
+                    if (expenseCategory) {
+                        categoryName = expenseCategory.name;
+                        categoryType = 'Expense';
+                    }
+                }
+                
+                if (categoryName) {
+                    addActiveFilterTag(`Category: ${categoryName}`, () => {
+                        // Remove category from active filters
+                        activeFilters.categories = activeFilters.categories.filter(id => id !== categoryId);
+                        applyFilters();
+                    });
+                }
+            });
+            
+            // Add type filters
+            activeFilters.types.forEach(type => {
+                addActiveFilterTag(`Type: ${type}`, () => {
+                    // Remove type from active filters
+                    activeFilters.types = activeFilters.types.filter(t => t !== type);
+                    applyFilters();
+                });
+            });
+            
+            // Add date range filter
+            if (activeFilters.dateRange.start || activeFilters.dateRange.end) {
+                let dateText = 'Date: ';
+                if (activeFilters.dateRange.start) {
+                    dateText += formatDate(new Date(activeFilters.dateRange.start));
+                } else {
+                    dateText += 'Any';
+                }
+                
+                dateText += ' to ';
+                
+                if (activeFilters.dateRange.end) {
+                    dateText += formatDate(new Date(activeFilters.dateRange.end));
+                } else {
+                    dateText += 'Any';
+                }
+                
+                addActiveFilterTag(dateText, () => {
+                    // Clear date range
+                    activeFilters.dateRange = { start: null, end: null };
+                    startDateInput.value = '';
+                    endDateInput.value = '';
+                    applyFilters();
+                });
+            }
+            
+            // Add amount range filter
+            if (activeFilters.amountRange.min !== null || activeFilters.amountRange.max !== null) {
+                let amountText = 'Amount: ';
+                if (activeFilters.amountRange.min !== null) {
+                    amountText += formatCurrency(activeFilters.amountRange.min);
+                } else {
+                    amountText += 'Any';
+                }
+                
+                amountText += ' to ';
+                
+                if (activeFilters.amountRange.max !== null) {
+                    amountText += formatCurrency(activeFilters.amountRange.max);
+                } else {
+                    amountText += 'Any';
+                }
+                
+                addActiveFilterTag(amountText, () => {
+                    // Clear amount range
+                    activeFilters.amountRange = { min: null, max: null };
+                    minAmountInput.value = '';
+                    maxAmountInput.value = '';
+                    applyFilters();
+                });
+            }
+        }
+        
+        // Add active filter tag
+        function addActiveFilterTag(text, removeCallback) {
+            const tag = document.createElement('div');
+            tag.className = 'active-filter';
+            tag.innerHTML = `
+                ${text}
+                <span class="active-filter-remove">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </span>
+            `;
+            
+            // Add click event to remove button
+            const removeBtn = tag.querySelector('.active-filter-remove');
+            removeBtn.addEventListener('click', () => {
+    removeCallback();
+    
+    // Check if there are any active filters left after the callback
+    setTimeout(() => {
+        if (!hasActiveFilters()) {
+            activeFiltersContainer.style.display = 'none';
+        }
+    }, 0);
+});
+
+activeFiltersContainer.appendChild(tag);
+        }
+        
+        // Filter transactions based on search input
+        function filterTransactions(searchTerm) {
+            // Filter transactions
+            filteredTransactions = allTransactions.filter(transaction => {
+                const searchTermLower = searchTerm.toLowerCase();
+                return (
+                    transaction.description.toLowerCase().includes(searchTermLower) ||
+                    transaction.categoryName.toLowerCase().includes(searchTermLower) ||
+                    formatCurrency(transaction.amount).includes(searchTerm)
+                );
+            });
+            
+            // Check if there are any filtered transactions
+            if (filteredTransactions.length === 0) {
+                // Show empty state with search message
+                emptyState.style.display = 'block';
+                transactionsTable.style.display = 'none';
+                paginationContainer.style.display = 'none';
+                document.querySelector('.empty-state-title').textContent = 'No matching transactions';
+                document.querySelector('.empty-state-description').textContent = 'Try adjusting your search criteria.';
+                document.getElementById('emptyStateAddBtn').style.display = 'none';
+            } else {
+                // Hide empty state
+                emptyState.style.display = 'none';
+                transactionsTable.style.display = 'table';
+                
+                // Reset to first page when searching
+                currentPage = 1;
+                
+                // Display transactions for current page
+                displayTransactionsPage(currentPage);
+            }
+        }
+        
+        // Load transaction for editing
+        async function loadTransactionForEdit(transactionId) {
+            try {
+                const transactionRef = doc(db, "users", currentUser.uid, "transactions", transactionId);
+                const transactionDoc = await getDoc(transactionRef);
+                
+                if (transactionDoc.exists()) {
+                    const transaction = transactionDoc.data();
+                    
+                    // Set form values
+                    document.getElementById('editTransactionId').value = transactionId;
+                    document.getElementById('editDescription').value = transaction.description;
+                    document.getElementById('editAmount').value = transaction.amount;
+                    
+                    // Set transaction type
+                    editTransactionTypeOptions.forEach(opt => {
+                        if (opt.dataset.type === transaction.type) {
+                            opt.classList.add('selected');
+                        } else {
+                            opt.classList.remove('selected');
+                        }
+                    });
+                    editTransactionTypeInput.value = transaction.type;
+                    
+                    // Update category select
+                    updateCategorySelect(editCategorySelect, transaction.type);
+                    
+                    // Set category
+                    editCategorySelect.value = transaction.categoryId;
+                    
+                    // Set date
+                    const date = transaction.date instanceof Timestamp 
+                        ? transaction.date.toDate() 
+                        : new Date(transaction.date);
+                    document.getElementById('editDate').value = formatDateForInput(date);
+                    
+                    // Show edit modal
+                    editTransactionModal.classList.add('show');
+                }
+            } catch (error) {
+                console.error("Error loading transaction for edit:", error);
+            }
+        }
+        
+        // Event Listeners
+        
+        // Toggle transaction type selection in add form
+        transactionTypeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from all options
+                transactionTypeOptions.forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+                
+                // Update hidden input value
+                transactionTypeInput.value = option.dataset.type;
+                
+                // Update category select based on transaction type
+                updateCategorySelect(categorySelect, option.dataset.type);
+            });
+        });
+        
+        // Toggle transaction type selection in edit form
+        editTransactionTypeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from all options
+                editTransactionTypeOptions.forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+                
+                // Update hidden input value
+                editTransactionTypeInput.value = option.dataset.type;
+                
+                // Update category select based on transaction type
+                updateCategorySelect(editCategorySelect, option.dataset.type);
+            });
+        });
+        
+        // Toggle new category type selection
+        newCategoryTypeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from all options
+                newCategoryTypeOptions.forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+                
+                // Update hidden input value
+                newCategoryTypeInput.value = option.dataset.type;
+            });
+        });
+        
+        // Show add transaction modal
+        addTransactionBtn.addEventListener('click', () => {
+            addTransactionModal.classList.add('show');
+        });
+        
+        // Show add transaction modal from empty state
+        emptyStateAddBtn.addEventListener('click', () => {
+            addTransactionModal.classList.add('show');
+        });
+        
+        // Hide add transaction modal
+        cancelAddTransactionBtn.addEventListener('click', () => {
+            addTransactionModal.classList.remove('show');
+            addTransactionForm.reset();
+            
+            // Reset transaction type
+            transactionTypeOptions.forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            transactionTypeInput.value = '';
+            
+            // Set today's date
+            document.getElementById('date').valueAsDate = new Date();
+            
+            // Clear category select
+            while (categorySelect.options.length > 1) {
+                categorySelect.remove(1);
+            }
+        });
+        
+        // Hide edit transaction modal
+        cancelEditTransactionBtn.addEventListener('click', () => {
+            editTransactionModal.classList.remove('show');
+        });
+        
+        // Show add category modal
+        addCategoryBtn.addEventListener('click', () => {
+            addCategoryModal.classList.add('show');
+            
+            // Reset category type selection
+            newCategoryTypeOptions.forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            newCategoryTypeInput.value = '';
+        });
+        
+        // Hide add category modal
+        cancelAddCategoryBtn.addEventListener('click', () => {
+            addCategoryModal.classList.remove('show');
+            addCategoryForm.reset();
+        });
+        
+        // Add new category
+        addCategoryForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const categoryName = document.getElementById('newCategoryName').value;
+            const categoryType = newCategoryTypeInput.value;
+            
+            if (!categoryType) {
+                alert('Please select a category type');
+                return;
+            }
+            
+            try {
+                // Add category to Firestore
+                const categoriesRef = collection(db, "users", currentUser.uid, "categories");
+                await addDoc(categoriesRef, {
+                    name: categoryName,
+                    type: categoryType,
+                    createdAt: Timestamp.now()
+                });
+                
+                // Hide modal and reset form
+                addCategoryModal.classList.remove('show');
+                addCategoryForm.reset();
+                
+                // Reload categories
+                await loadCategories();
+                
+                // Update category select if transaction type is selected
+                if (transactionTypeInput.value) {
+                    updateCategorySelect(categorySelect, transactionTypeInput.value);
+                }
+            } catch (error) {
+                console.error("Error adding category:", error);
+            }
+        });
+        
+        // Add new transaction
+        addTransactionForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const type = transactionTypeInput.value;
+            
+            if (!type) {
+                alert('Please select a transaction type');
+                return;
+            }
+            
+            const description = document.getElementById('description').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const categoryId = document.getElementById('category').value;
+            const categoryName = document.getElementById('category').options[document.getElementById('category').selectedIndex].text;
+            const date = document.getElementById('date').value;
+            
+            try {
+                // Add transaction to Firestore
+                const transactionsRef = collection(db, "users", currentUser.uid, "transactions");
+                await addDoc(transactionsRef, {
+                    type,
+                    description,
+                    amount,
+                    categoryId,
+                    categoryName,
+                    date: new Date(date),
+                    createdAt: Timestamp.now()
+                });
+                
+                // Hide modal and reset form
+                addTransactionModal.classList.remove('show');
+                addTransactionForm.reset();
+                
+                // Set today's date
+                document.getElementById('date').valueAsDate = new Date();
+                
+                // Reset transaction type
+                transactionTypeOptions.forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                transactionTypeInput.value = '';
+                
+                // Clear category select
+                while (categorySelect.options.length > 1) {
+                    categorySelect.remove(1);
+                }
+                
+                // Reload transactions
+                await loadTransactions();
+            } catch (error) {
+                console.error("Error adding transaction:", error);
+            }
+        });
+        
+        // Update transaction
+        editTransactionForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const transactionId = document.getElementById('editTransactionId').value;
+            const type = editTransactionTypeInput.value;
+            
+            if (!type) {
+                alert('Please select a transaction type');
+                return;
+            }
+            
+            const description = document.getElementById('editDescription').value;
+            const amount = parseFloat(document.getElementById('editAmount').value);
+            const categoryId = document.getElementById('editCategory').value;
+            const categoryName = document.getElementById('editCategory').options[document.getElementById('editCategory').selectedIndex].text;
+            const date = document.getElementById('editDate').value;
+            
+            try {
+                // Update transaction in Firestore
+                const transactionRef = doc(db, "users", currentUser.uid, "transactions", transactionId);
+                await updateDoc(transactionRef, {
+                    type,
+                    description,
+                    amount,
+                    categoryId,
+                    categoryName,
+                    date: new Date(date),
+                    updatedAt: Timestamp.now()
+                });
+                
+                // Hide modal
+                editTransactionModal.classList.remove('show');
+                
+                // Reload transactions
+                await loadTransactions();
+            } catch (error) {
+                console.error("Error updating transaction:", error);
+            }
+        });
+        
+        // Search transactions
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.trim();
+            
+            if (searchTerm === '') {
+                // Reset empty state if it was modified
+                document.querySelector('.empty-state-title').textContent = 'No transactions yet';
+                document.querySelector('.empty-state-description').textContent = 'Start tracking your finances by adding your first transaction.';
+                document.getElementById('emptyStateAddBtn').style.display = 'inline-flex';
+                
+                // Apply filters if active, otherwise load all transactions
+                if (hasActiveFilters()) {
+                    applyFilters();
+                } else {
+                    filteredTransactions = [...allTransactions];
+                    currentPage = 1;
+                    displayTransactionsPage(currentPage);
+                }
+            } else {
+                filterTransactions(searchTerm);
+            }
+        });
+        
+        // Handle transaction actions (edit/delete)
+        transactionsTableBody.addEventListener('click', (e) => {
+            // Edit transaction
+            if (e.target.closest('.action-btn.edit')) {
+                const button = e.target.closest('.action-btn.edit');
+                const transactionId = button.dataset.id;
+                loadTransactionForEdit(transactionId);
+            }
+            
+            // Delete transaction
+            if (e.target.closest('.action-btn.delete')) {
+                const button = e.target.closest('.action-btn.delete');
+                transactionToDelete = button.dataset.id;
+                deleteConfirmModal.classList.add('show');
+            }
+        });
+        
+        // Cancel delete
+        cancelDeleteBtn.addEventListener('click', () => {
+            deleteConfirmModal.classList.remove('show');
+            transactionToDelete = null;
+        });
+        
+        // Confirm delete
+        confirmDeleteBtn.addEventListener('click', async () => {
+            if (transactionToDelete) {
+                try {
+                    // Delete transaction from Firestore
+                    const transactionRef = doc(db, "users", currentUser.uid, "transactions", transactionToDelete);
+                    await deleteDoc(transactionRef);
+                    
+                    // Hide modal
+                    deleteConfirmModal.classList.remove('show');
+                    transactionToDelete = null;
+                    
+                    // Reload transactions
+                    await loadTransactions();
+                } catch (error) {
+                    console.error("Error deleting transaction:", error);
+                }
+            }
+        });
+        
+        // Toggle filter dropdowns
+        categoryFilterBtn.addEventListener('click', () => {
+            // Close other dropdowns
+            typeFilterDropdown.classList.remove('show');
+            dateFilterDropdown.classList.remove('show');
+            amountFilterDropdown.classList.remove('show');
+            
+            // Toggle this dropdown
+            categoryFilterDropdown.classList.toggle('show');
+            categoryFilterBtn.classList.toggle('active');
+            
+            // Position the dropdown correctly if it's shown
+            if (categoryFilterDropdown.classList.contains('show')) {
+        positionDropdown(categoryFilterDropdown, categoryFilterBtn);
+    }
+});
+
+typeFilterBtn.addEventListener('click', () => {
+    // Close other dropdowns
+    categoryFilterDropdown.classList.remove('show');
+    dateFilterDropdown.classList.remove('show');
+    amountFilterDropdown.classList.remove('show');
+    
+    // Toggle this dropdown
+    typeFilterDropdown.classList.toggle('show');
+    typeFilterBtn.classList.toggle('active');
+    
+    // Position the dropdown correctly if it's shown
+    if (typeFilterDropdown.classList.contains('show')) {
+        positionDropdown(typeFilterDropdown, typeFilterBtn);
+    }
+});
+
+dateFilterBtn.addEventListener('click', () => {
+    // Close other dropdowns
+    categoryFilterDropdown.classList.remove('show');
+    typeFilterDropdown.classList.remove('show');
+    amountFilterDropdown.classList.remove('show');
+    
+    // Toggle this dropdown
+    dateFilterDropdown.classList.toggle('show');
+    dateFilterBtn.classList.toggle('active');
+    
+    // Position the dropdown correctly if it's shown
+    if (dateFilterDropdown.classList.contains('show')) {
+        positionDropdown(dateFilterDropdown, dateFilterBtn);
+    }
+});
+
+amountFilterBtn.addEventListener('click', () => {
+    // Close other dropdowns
+    categoryFilterDropdown.classList.remove('show');
+    typeFilterDropdown.classList.remove('show');
+    dateFilterDropdown.classList.remove('show');
+    
+    // Toggle this dropdown
+    amountFilterDropdown.classList.toggle('show');
+    amountFilterBtn.classList.toggle('active');
+    
+    // Position the dropdown correctly if it's shown
+    if (amountFilterDropdown.classList.contains('show')) {
+        positionDropdown(amountFilterDropdown, amountFilterBtn);
+    }
+});
+
+// Close filter dropdowns when clicking outside
+document.addEventListener('click', (e) => {
+    // Category filter dropdown
+    if (!categoryFilterBtn.contains(e.target) && !categoryFilterDropdown.contains(e.target)) {
+        categoryFilterDropdown.classList.remove('show');
+        categoryFilterBtn.classList.remove('active');
+    }
+    
+    // Type filter dropdown
+    if (!typeFilterBtn.contains(e.target) && !typeFilterDropdown.contains(e.target)) {
+        typeFilterDropdown.classList.remove('show');
+        typeFilterBtn.classList.remove('active');
+    }
+    
+    // Date filter dropdown
+    if (!dateFilterBtn.contains(e.target) && !dateFilterDropdown.contains(e.target)) {
+        dateFilterDropdown.classList.remove('show');
+        dateFilterBtn.classList.remove('active');
+    }
+    
+    // Amount filter dropdown
+    if (!amountFilterBtn.contains(e.target) && !amountFilterDropdown.contains(e.target)) {
+        amountFilterDropdown.classList.remove('show');
+        amountFilterBtn.classList.remove('active');
+    }
+});
+
+// Toggle transaction type filter options
+typeFilterOptions.forEach(option => {
+    option.addEventListener('click', () => {
+        option.classList.toggle('selected');
+    });
+});
+
+// Apply category filter
+applyCategoryFilterBtn.addEventListener('click', () => {
+    // Get selected categories
+    const selectedCategories = Array.from(document.querySelectorAll('#categoryFilterOptions .filter-option.selected')).map(option => option.dataset.category);
+    
+    // Update active filters
+    activeFilters.categories = selectedCategories;
+    
+    // Apply filters
+    applyFilters();
+    
+    // Close dropdown
+    categoryFilterDropdown.classList.remove('show');
+    categoryFilterBtn.classList.remove('active');
+    
+    // Update button style if filter is active
+    if (selectedCategories.length > 0) {
+        categoryFilterBtn.classList.add('active');
+    } else {
+        categoryFilterBtn.classList.remove('active');
+    }
+});
+
+// Apply type filter
+applyTypeFilterBtn.addEventListener('click', () => {
+    // Get selected types
+    const selectedTypes = Array.from(document.querySelectorAll('#typeFilterDropdown .filter-option.selected')).map(option => option.dataset.type);
+    
+    // Update active filters
+    activeFilters.types = selectedTypes;
+    
+    // Apply filters
+    applyFilters();
+    
+    // Close dropdown
+    typeFilterDropdown.classList.remove('show');
+    typeFilterBtn.classList.remove('active');
+    
+    // Update button style if filter is active
+    if (selectedTypes.length > 0) {
+        typeFilterBtn.classList.add('active');
+    } else {
+        typeFilterBtn.classList.remove('active');
+    }
+});
+
+// Apply date filter
+applyDateFilterBtn.addEventListener('click', () => {
+    // Get date range
+    const startDate = startDateInput.value || null;
+    const endDate = endDateInput.value || null;
+    
+    // Update active filters
+    activeFilters.dateRange = { start: startDate, end: endDate };
+    
+    // Apply filters
+    applyFilters();
+    
+    // Close dropdown
+    dateFilterDropdown.classList.remove('show');
+    dateFilterBtn.classList.remove('active');
+    
+    // Update button style if filter is active
+    if (startDate || endDate) {
+        dateFilterBtn.classList.add('active');
+    } else {
+        dateFilterBtn.classList.remove('active');
+    }
+});
+
+// Apply amount filter
+applyAmountFilterBtn.addEventListener('click', () => {
+    // Get amount range
+    const minAmount = minAmountInput.value ? parseFloat(minAmountInput.value) : null;
+    const maxAmount = maxAmountInput.value ? parseFloat(maxAmountInput.value) : null;
+    
+    // Update active filters
+    activeFilters.amountRange = { min: minAmount, max: maxAmount };
+    
+    // Apply filters
+    applyFilters();
+    
+    // Close dropdown
+    amountFilterDropdown.classList.remove('show');
+    amountFilterBtn.classList.remove('active');
+    
+    // Update button style if filter is active
+    if (minAmount !== null || maxAmount !== null) {
+        amountFilterBtn.classList.add('active');
+    } else {
+        amountFilterBtn.classList.remove('active');
+    }
+});
+
+// Clear category filter
+clearCategoryFilterBtn.addEventListener('click', () => {
+    // Clear selected categories
+    document.querySelectorAll('#categoryFilterOptions .filter-option.selected').forEach(option => {
+        option.classList.remove('selected');
+    });
+    
+    // Update active filters
+    activeFilters.categories = [];
+    
+    // Apply filters
+    applyFilters();
+    
+    // Close dropdown
+    categoryFilterDropdown.classList.remove('show');
+    categoryFilterBtn.classList.remove('active');
+});
+
+// Clear type filter
+clearTypeFilterBtn.addEventListener('click', () => {
+    // Clear selected types
+    document.querySelectorAll('#typeFilterDropdown .filter-option.selected').forEach(option => {
+        option.classList.remove('selected');
+    });
+    
+    // Update active filters
+    activeFilters.types = [];
+    
+    // Apply filters
+    applyFilters();
+    
+    // Close dropdown
+    typeFilterDropdown.classList.remove('show');
+    typeFilterBtn.classList.remove('active');
+});
+
+// Clear date filter
+clearDateFilterBtn.addEventListener('click', () => {
+    // Clear date inputs
+    startDateInput.value = '';
+    endDateInput.value = '';
+    
+    // Update active filters
+    activeFilters.dateRange = { start: null, end: null };
+    
+    // Apply filters
+    applyFilters();
+    
+    // Close dropdown
+    dateFilterDropdown.classList.remove('show');
+    dateFilterBtn.classList.remove('active');
+});
+
+// Clear amount filter
+clearAmountFilterBtn.addEventListener('click', () => {
+    // Clear amount inputs
+    minAmountInput.value = '';
+    maxAmountInput.value = '';
+    
+    // Update active filters
+    activeFilters.amountRange = { min: null, max: null };
+    
+    // Apply filters
+    applyFilters();
+    
+    // Close dropdown
+    amountFilterDropdown.classList.remove('show');
+    amountFilterBtn.classList.remove('active');
+});
+
+// Logout functionality
+logoutBtn.addEventListener('click', () => {
+    logoutModal.classList.add('show');
+});
+
+cancelLogoutBtn.addEventListener('click', () => {
+    logoutModal.classList.remove('show');
+});
+
+confirmLogoutBtn.addEventListener('click', async () => {
+    try {
+        await signOut(auth);
+        // Redirect to login page after successful logout
+        window.location.href = 'index.html';
+    } catch (error) {
+        console.error('Error signing out: ', error);
+    }
+});
+
+// Calculate pagination variables
+function calculatePagination() {
+    const startIndex = (currentPage - 1) * transactionsPerPage;
+    return startIndex;
+}
+
+// Get current page transactions
+function getCurrentPageTransactions() {
+    const startIndex = calculatePagination();
+    const endIndex = Math.min(startIndex + transactionsPerPage, filteredTransactions.length);
+    return filteredTransactions.slice(startIndex, endIndex);
+}
+
+// Add this function after the other functions in the script
+function positionDropdown(dropdown, button) {
+    // Reset any previous positioning
+    dropdown.style.maxHeight = '';
+    dropdown.style.bottom = '';
+    dropdown.style.top = '';
+    
+    // Get button position
+    const buttonRect = button.getBoundingClientRect();
+    const dropdownHeight = dropdown.offsetHeight;
+    const windowHeight = window.innerHeight;
+    
+    // Check if dropdown would go off the bottom of the screen
+    if (buttonRect.bottom + dropdownHeight > windowHeight) {
+        // Position above the button
+        dropdown.style.bottom = '100%';
+        dropdown.style.top = 'auto';
+        dropdown.style.maxHeight = `${buttonRect.top - 20}px`;
+    } else {
+        // Position below the button (default)
+        dropdown.style.top = '100%';
+        dropdown.style.bottom = 'auto';
+        dropdown.style.maxHeight = `${windowHeight - buttonRect.bottom - 20}px`;
+    }
+}
+
+// Add this event listener after the other event listeners
+window.addEventListener('resize', () => {
+    // Reposition any open dropdowns
+    if (categoryFilterDropdown.classList.contains('show')) {
+        positionDropdown(categoryFilterDropdown, categoryFilterBtn);
+    }
+    if (typeFilterDropdown.classList.contains('show')) {
+        positionDropdown(typeFilterDropdown, typeFilterBtn);
+    }
+    if (dateFilterDropdown.classList.contains('show')) {
+        positionDropdown(dateFilterDropdown, dateFilterBtn);
+    }
+    if (amountFilterDropdown.classList.contains('show')) {
+        positionDropdown(amountFilterDropdown, amountFilterBtn);
+    }
+});
+</script>
+</body>
+</html>

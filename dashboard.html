@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceFlow - Dashboard</title>
+    <script src="shared-settings.js"></script>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <a href="dashboard.html" class="logo">
+            FinanceFlow
+        </a>
+        <!-- Sidebar -->
+        <a href="#" class="menu-item active" id="dashboard-link">
+            <div class="menu-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+            </div>
+            <span class="menu-item-text">Dashboard</span>
+        </a>
+        
+        <a href="transactions.html" class="menu-item" id="transactions-link">
+            <div class="menu-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+            </div>
+            <span class="menu-item-text">Transactions</span>
+        </a>
+        
+        <a href="analytics.html" class="menu-item" id="analytics-link">
+            <div class="menu-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"></path>
+                    <path d="m19 9-5 5-4-4-3 3"></path>
+                </svg>
+            </div>
+            <span class="menu-item-text">Analytics</span>
+        </a>
+        
+        <a href="settings.html" class="menu-item" id="settings-link">
+            <div class="menu-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </div>
+            <span class="menu-item-text">Settings</span>
+        </a>
+    </div>
+    
+    <!-- Main content area -->
+    <div class="main-content">
+        <!-- Header with title and user info -->
+        <div class="header">
+            <div>
+                <h1 class="header-title">Financial Dashboard</h1>
+                <p class="header-subtitle">Welcome, <span id="userName">User</span>!</p>
+            </div>
+            
+            <div class="header-actions">
+                <button class="logout-btn" id="logoutBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: -3px;">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Log Out
+                </button>
+            </div>
+        </div>
+        
+        <!-- Dashboard Cards -->
+        <div class="dashboard-cards">
+            <!-- Balance Card -->
+            <div class="card card-balance">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                            <line x1="2" y1="10" x2="22" y2="10"></line>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Current Balance</h3>
+                </div>
+                <p class="card-value" id="balanceValue">$0.00</p>
+            </div>
+            
+            <!-- Income Card -->
+            <div class="card card-income">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Total Income</h3>
+                </div>
+                <p class="card-value" id="incomeValue">$0.00</p>
+            </div>
+            
+            <!-- Outcome Card -->
+            <div class="card card-outcome">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
+                            <polyline points="17 18 23 18 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Total Expenses</h3>
+                </div>
+                <p class="card-value" id="outcomeValue">$0.00</p>
+            </div>
+        </div>
+        
+        <!-- Dashboard Layout -->
+        <div class="dashboard-layout">
+            <!-- Left Column (1/3) - Recent Transactions -->
+            <div class="dashboard-column-small">
+                <div class="recent-transactions">
+                    <div class="recent-transactions-header">
+                        <div>
+                            <h2 class="recent-transactions-title">Recent Transactions</h2>
+                            <p class="recent-transactions-subtitle">Your latest financial activity</p>
+                        </div>
+                        <a href="transactions.html" class="view-all-link" style="display: inline-flex; align-items: center;">
+                            View All
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </a>                        
+                    </div>
+                    
+                    <div class="transaction-list" id="recentTransactionsList">
+                        <!-- Transactions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chatbot -->
+            <div class="dashboard-column-large">
+            <div class="chatbot-container">
+        <div class="chatbot-header">
+            <h2 class="chatbot-title">Finance Assistant</h2>
+        </div>
+        
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chatbot-message bot">
+                <div class="chatbot-bubble bot">
+                    Hello! I'm your AI-powered financial assistant. How can I help you today?
+                </div>
+            </div>
+        </div>
+        
+        <div class="chatbot-suggestions">
+            <button class="chatbot-suggestion">How much did I spend last month?</button>
+            <button class="chatbot-suggestion">Show my savings progress</button>
+            <button class="chatbot-suggestion">Budget recommendations</button>
+        </div>
+        
+        <div class="chatbot-input-container">
+            <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Ask me anything about your finances...">
+            <button class="chatbot-send" id="chatbotSend">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+    
+    <!-- Logout confirmation modal -->
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal">
+            <h2 class="modal-title">Confirm Logout</h2>
+            <p class="modal-content">Are you sure you want to log out of your account?</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelLogout">Cancel</button>
+                <button class="btn-danger" id="confirmLogout">Log Out</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import Firebase SDK
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js"
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js"
+        import {
+        getFirestore,
+        collection,
+        getDocs,
+        query,
+        orderBy,
+        limit,
+        Timestamp,
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js"
+
+        // Firebase configuration
+        const firebaseConfig = {
+        apiKey: "AIzaSyAPgTkRSRIX4oV7KVAuQy6BAxuL_FUy5fg",
+        authDomain: "financeflow-7c56f.firebaseapp.com",
+        projectId: "financeflow-7c56f",
+        storageBucket: "financeflow-7c56f.firebasestorage.app",
+        messagingSenderId: "346056971752",
+        appId: "1:346056971752:web:05046597fee7d98cd4c05d",
+        measurementId: "G-XZCX46G32L",
+        }
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig)
+        const auth = getAuth(app)
+        const db = getFirestore(app)
+
+        // DOM Elements
+        const logoutBtn = document.getElementById("logoutBtn")
+        const logoutModal = document.getElementById("logoutModal")
+        const cancelLogoutBtn = document.getElementById("cancelLogout")
+        const confirmLogoutBtn = document.getElementById("confirmLogout")
+        const userNameElement = document.getElementById("userName")
+        const recentTransactionsList = document.getElementById("recentTransactionsList")
+
+        // Financial data elements
+        const balanceValueElement = document.getElementById("balanceValue")
+        const incomeValueElement = document.getElementById("incomeValue")
+        const outcomeValueElement = document.getElementById("outcomeValue")
+
+        // Initialize variables
+        let currentUser = null
+
+
+        // GROQ API CONFIGURATION BELOW
+        
+        const GROQ_API_KEY = "REDACTED";
+        
+        // Model ID - LLaMA 3 model
+        const MODEL_ID = "llama3-8b-8192";
+        
+        // API endpoint
+        const API_URL = "https://api.groq.com/openai/v1/chat/completions";
+        
+        // Data structures to store info for the ai
+        const financialSummary = { income: 0, expenses: 0, balance: 0 }
+        const categoryTotals = {}
+        const monthlySpending = {}
+        let chatHistory = []
+
+        // Format currency function
+        function formatCurrency(amount) {
+        return "$" + Number.parseFloat(amount).toFixed(2)
+        }
+
+        // Format date function
+        function formatDate(date) {
+        const options = { month: "short", day: "numeric", year: "numeric" }
+        return new Date(date).toLocaleDateString(undefined, options)
+        }
+
+        // Load recent transactions (only for display, not for financial calculations)
+        async function loadRecentTransactions(userId) {
+            try {
+                // Get recent transactions for the user (limited to 5)
+                const transactionsRef = collection(db, "users", userId, "transactions")
+                const q = query(transactionsRef, orderBy("date", "desc"), limit(5))
+                const querySnapshot = await getDocs(q)
+
+                // Clear existing transactions
+                recentTransactionsList.innerHTML = ""
+
+                // Always show placeholder for empty space
+                if (querySnapshot.empty) {
+                    // Create empty placeholder for 5 transactions
+                    for (let i = 0; i < 5; i++) {
+                        const emptyItem = document.createElement("div")
+                        emptyItem.className = "transaction-item"
+                        emptyItem.style.height = "60px" // Height for each transaction
+                        emptyItem.style.visibility = "hidden" // Hide but keep the space
+                        recentTransactionsList.appendChild(emptyItem)
+                    }
+                    return
+                }
+
+                // Add transactions to the list
+                let count = 0
+                querySnapshot.forEach((doc) => {
+                    count++
+                    const transaction = doc.data()
+                    const date = transaction.date instanceof Timestamp ? transaction.date.toDate() : new Date(transaction.date)
+
+                    const transactionItem = document.createElement("div")
+                    transactionItem.className = "transaction-item"
+
+                    const isIncome = transaction.type === "Income"
+                    const iconClass = isIncome ? "income-icon" : "expense-icon"
+                    const amountClass = isIncome ? "income" : "expense"
+                    const amountPrefix = isIncome ? "+" : "-"
+
+                    // HTML structure for it
+                    transactionItem.innerHTML = `
+                        <div class="transaction-left">
+                            <div class="transaction-icon ${iconClass}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    ${
+                                    isIncome
+                                        ? '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline>'
+                                        : '<polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline>'
+                                    }
+                                </svg>
+                            </div>
+                            <div class="transaction-details">
+                                <div class="transaction-title">${transaction.description}</div>
+                                <div class="transaction-date">${formatDate(date)} • <span class="transaction-category">${transaction.categoryName}</span></div>
+                            </div>
+                        </div>
+                        <div class="transaction-amount ${amountClass}">${amountPrefix}${formatCurrency(transaction.amount)}</div>
+                    `
+
+                    recentTransactionsList.appendChild(transactionItem)
+                })
+
+                // Add empty placeholder items if less than 5 transactions
+                for (let i = count; i < 5; i++) {
+                    const emptyItem = document.createElement("div")
+                    emptyItem.className = "transaction-item"
+                    emptyItem.style.height = "60px" // Height for each transaction
+                    emptyItem.style.visibility = "hidden" // Hide but keep the space
+                    recentTransactionsList.appendChild(emptyItem)
+                }
+            } catch (error) {
+                console.error("Error loading recent transactions:", error)
+                // Create empty placeholder for 5 transactions on error
+                recentTransactionsList.innerHTML = ""
+                for (let i = 0; i < 5; i++) {
+                    const emptyItem = document.createElement("div")
+                    emptyItem.className = "transaction-item"
+                    emptyItem.style.height = "60px" // Height for each transaction
+                    emptyItem.style.visibility = "hidden" // Hide but keep the space
+                    recentTransactionsList.appendChild(emptyItem)
+                }
+            }
+        }
+
+        // Calculate financial summary from transactions
+        async function calculateFinancialSummary(userId) {
+            try {
+                // Reset financial data to avoid accumulation issues
+                financialSummary.income = 0;
+                financialSummary.expenses = 0;
+                financialSummary.balance = 0;
+                
+                // Clear category totals
+                Object.keys(categoryTotals).forEach(key => delete categoryTotals[key]);
+                
+                // Clear monthly spending
+                Object.keys(monthlySpending).forEach(key => delete monthlySpending[key]);
+                
+                // Get ALL transactions for the user (no limit)
+                const transactionsRef = collection(db, "users", userId, "transactions")
+                const q = query(transactionsRef, orderBy("date", "desc"))
+                const querySnapshot = await getDocs(q)
+
+                let totalIncome = 0
+                let totalExpenses = 0
+
+                querySnapshot.forEach((doc) => {
+                    const transaction = doc.data()
+                    const amount = Number.parseFloat(transaction.amount)
+                    
+                    if (transaction.type === "Income") {
+                        totalIncome += amount
+                        financialSummary.income += amount
+                    } else if (transaction.type === "Expense") {
+                        totalExpenses += amount
+                        financialSummary.expenses += amount
+                        
+                        // Update category totals
+                        const category = transaction.categoryName
+                        if (!categoryTotals[category]) {
+                            categoryTotals[category] = 0
+                        }
+                        categoryTotals[category] += amount
+                        
+                        // Update monthly spending data
+                        const date = transaction.date instanceof Timestamp ? transaction.date.toDate() : new Date(transaction.date)
+                        const monthKey = `${date.getFullYear()}-${date.getMonth()}`
+
+                        if (!monthlySpending[monthKey]) {
+                            monthlySpending[monthKey] = {
+                                total: 0,
+                                categories: {},
+                            }
+                        }
+
+                        monthlySpending[monthKey].total += amount
+
+                        if (!monthlySpending[monthKey].categories[category]) {
+                            monthlySpending[monthKey].categories[category] = 0
+                        }
+
+                        monthlySpending[monthKey].categories[category] += amount
+                    }
+                })
+
+                const balance = totalIncome - totalExpenses
+                financialSummary.balance = balance
+
+                // Log financial data for debugging
+                console.log("Financial Summary (ALL transactions):", {
+                    balance: financialSummary.balance,
+                    income: financialSummary.income,
+                    expenses: financialSummary.expenses,
+                    transactionCount: querySnapshot.size
+                });
+                
+                // Update the UI with calculated values
+                updateFinancialDisplay(balance, totalIncome, totalExpenses)
+            } catch (error) {
+                console.error("Error calculating financial summary:", error)
+                // Show default values in case of error
+                updateFinancialDisplay(0, 0, 0)
+                
+                // Reset financial summary
+                financialSummary.income = 0
+                financialSummary.expenses = 0
+                financialSummary.balance = 0
+            }
+        }
+
+        // Update UI with financial data
+        function updateFinancialDisplay(balance, income, expenses) {
+            balanceValueElement.textContent = formatCurrency(balance)
+            incomeValueElement.textContent = formatCurrency(income)
+            outcomeValueElement.textContent = formatCurrency(expenses)
+        }
+
+        //  Financial Assistant functionality
+        function initializeFinancialAssistant() {
+            const chatbotInput = document.getElementById("chatbotInput")
+            const chatbotSend = document.getElementById("chatbotSend")
+            const chatbotMessages = document.getElementById("chatbotMessages")
+            const chatbotSuggestions = document.querySelectorAll(".chatbot-suggestion")
+
+            // Function to add a message to the chat
+            function addMessage(message, isUser = false) {
+                const messageDiv = document.createElement("div")
+                messageDiv.className = `chatbot-message ${isUser ? "user" : "bot"}`
+
+                const bubbleDiv = document.createElement("div")
+                bubbleDiv.className = `chatbot-bubble ${isUser ? "user" : "bot"}`
+                // Process the message to improve readability if it's from the bot
+                if (!isUser) {
+                    // Replace single line breaks with <br> tags
+                    const formattedMessage = message
+                        .replace(/\n\n/g, '<br><br>')  // Double line breaks
+                        .replace(/\n/g, '<br>')        // Single line breaks
+                        .replace(/•/g, '<br>•')        // Add line break before bullet points
+                        .replace(/- /g, '<br>- ')     // Add line break before dashed lists
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'); // Bold
+                    
+                    bubbleDiv.innerHTML = formattedMessage;
+                } else {
+                    bubbleDiv.textContent = message;
+                }
+
+                messageDiv.appendChild(bubbleDiv)
+                chatbotMessages.appendChild(messageDiv)
+
+                // Scroll to bottom
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight
+            }
+
+            // Function to show typing indicator
+            function showTypingIndicator() {
+                const typingDiv = document.createElement("div")
+                typingDiv.className = "chatbot-message bot"
+                typingDiv.id = "chatbotTyping"
+
+                const typingBubble = document.createElement("div")
+                typingBubble.className = "chatbot-bubble bot"
+                typingBubble.style.padding = "8px 16px"
+
+                // Formatting
+                for (let i = 0; i < 3; i++) {
+                    const dot = document.createElement("div")
+                    dot.className = "chatbot-typing-dot"
+                    dot.style.display = "inline-block"
+                    dot.style.width = "8px"
+                    dot.style.height = "8px"
+                    dot.style.backgroundColor = "#0369a1"
+                    dot.style.borderRadius = "50%"
+                    dot.style.margin = "0 2px"
+                    dot.style.opacity = "0.7"
+                    dot.style.animation = "typing-animation 1s infinite ease-in-out"
+                    dot.style.animationDelay = `${i * 0.2}s`
+                    typingBubble.appendChild(dot)
+                }
+
+                typingDiv.appendChild(typingBubble)
+                chatbotMessages.appendChild(typingDiv)
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight
+            }
+
+            // Function to remove typing indicator
+            function removeTypingIndicator() {
+                const typingIndicator = document.getElementById("chatbotTyping")
+                if (typingIndicator) {
+                    typingIndicator.remove()
+                }
+            }
+
+            // Function to prepare financial data for the AI
+            function prepareFinancialContext() {
+                // Create a summary of the user's financial data
+                const financialContext = {
+                    balance: financialSummary.balance,
+                    income: financialSummary.income,
+                    expenses: financialSummary.expenses,
+                    categoryTotals: categoryTotals,
+                    monthlySpending: monthlySpending
+                }
+                
+                return JSON.stringify(financialContext)
+            }
+
+            // Function to call Groq API
+            async function callGroqAPI(userMessage) {
+                try {
+                    
+                    // Prepare the financial context
+                    const financialContext = prepareFinancialContext();
+                    
+                    // Create the messages array for the API
+                    const messages = [
+                        {
+                            role: "system",
+                            content: `You are an AI-powered financial assistant for a personal finance software called FinanceFlow, which allows users to input their various income and expense transactions and view their analytics regarding it. 
+                            Your primary goal is to help users understand their finances, provide personalized advice, and answer finance-related questions. 
+                            
+                            Here is the user's current financial data:
+                            ${financialContext}
+                            
+                            When responding:
+                            1. Only respond to finance-related questions. If the user asks a non-finance related question (besides small talk), politely redirect the conversation.
+                            2. Use friendly, helpful, informative tone.
+                            3. Format numbers as $x.xx.
+                            4. Be honest—don't make up data if not available.
+                            5. Provide specific advice based on the user's spending patterns and financial situation.
+                            6. Suggest ways to improve their financial health based on their transaction history.
+                            7. Be concise and to the point - keep responses under 200 words.
+                            8. Use bullet points for lists or recommendations.
+                            9. Add line breaks for better readability.
+                            10. Only answer the exact question. Don't output any irrelevant information.`
+                        }
+                    ];
+                    
+                    // Add chat history (limit to last 5 messages for context)
+                    const recentMessages = chatHistory.slice(-10);
+                    messages.push(...recentMessages);
+                    
+                    // Add the current user message
+                    messages.push({
+                        role: "user",
+                        content: userMessage
+                    });
+                    
+                    // Call the Groq API
+                    const response = await fetch(API_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${GROQ_API_KEY}`
+                        },
+                        body: JSON.stringify({
+                            model: MODEL_ID,
+                            messages: messages,
+                            temperature: 0.7,
+                            max_tokens: 800
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    // Check for errors
+                    if (result.error) {
+                        console.error("API error:", result.error);
+                        return "Sorry, I encountered an error. Please try again later.";
+                    }
+                    
+                    // Extract the generated text
+                    const aiResponse = result.choices[0].message.content;
+                    
+                    // Add the messages to chat history
+                    chatHistory.push({ role: "user", content: userMessage });
+                    chatHistory.push({ role: "assistant", content: aiResponse });
+                    
+                    return aiResponse; // return the response to the user
+                } catch (error) {
+                    console.error("Error calling Groq API:", error);
+                    return "Sorry, I encountered an error connecting to the AI service. Please check your API key and try again later.";
+                }
+            }
+
+            // Function to handle user queries with AI
+            async function handleUserQuery(query) {
+                showTypingIndicator();
+                
+                try {
+                    const response = await callGroqAPI(query);
+                    removeTypingIndicator();
+                    return response;
+                } catch (error) {
+                    console.error("Error handling user query:", error);
+                    removeTypingIndicator();
+                    return "Sorry, I encountered an error. Please try again.";
+                }
+            }
+
+            // Handle send button click
+            chatbotSend.addEventListener("click", async () => {
+                const message = chatbotInput.value.trim();
+                if (message) {
+                    // Add user message
+                    addMessage(message, true);
+                    chatbotInput.value = "";
+
+                    // Get AI response
+                    const response = await handleUserQuery(message);
+                    addMessage(response);
+                }
+            });
+
+            // Handle input keypress (enter key will also send the message)
+            chatbotInput.addEventListener("keypress", (e) => {
+                if (e.key === "Enter") {
+                    chatbotSend.click();
+                }
+            });
+
+            // Handle suggestion clicks
+            chatbotSuggestions.forEach((suggestion) => {
+                suggestion.addEventListener("click", async () => {
+                    const message = suggestion.textContent;
+                    addMessage(message, true);
+
+                    // Get AI response
+                    const response = await handleUserQuery(message);
+                    addMessage(response);
+                });
+            });
+        }
+
+        // Check authentication state
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                // User is signed in
+                currentUser = user;
+                userNameElement.textContent = user.displayName || user.email;
+
+                // Calculate and display financial summary immediately
+                await calculateFinancialSummary(user.uid);
+
+                // Load recent transactions
+                await loadRecentTransactions(user.uid);
+
+                // Initialize the financial assistant
+                initializeFinancialAssistant();
+            } else {
+                // User is signed out, redirect to login
+                window.location.href = "index.html";
+            }
+        });
+
+        // Logout functionality
+        logoutBtn.addEventListener("click", () => {
+            logoutModal.classList.add("show");
+        });
+
+        cancelLogoutBtn.addEventListener("click", () => {
+            logoutModal.classList.remove("show");
+        });
+
+        confirmLogoutBtn.addEventListener("click", async () => {
+            try {
+                await signOut(auth);
+                // Redirect to login page after successful logout
+                window.location.href = "index.html";
+            } catch (error) {
+                console.error("Error signing out: ", error);
+            }
+        });
+
+        // Add keyframe animation for typing dots
+        const style = document.createElement("style");
+        style.textContent = `
+        @keyframes typing-animation {
+            0% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-6px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+        }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

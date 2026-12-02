@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinanceFlow - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <span>Loading...</span>
+  </div>
+  
+  <div class="container">
+    <div class="login-wrapper">
+      <div class="login-card">
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"></path>
+            <path d="m19 9-5 5-4-4-3 3"></path>
+          </svg>
+          <span>FinanceFlow</span>
+        </div>
+        
+        <h1>Welcome Back!</h1>
+        <p class="subtitle">Sign in to your account</p>
+        
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-container">
+              <input type="password" id="password" placeholder="Enter your password" required>
+              <button type="button" class="password-toggle" id="togglePassword">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="options-row">
+            <div class="remember-me">
+              <input type="checkbox" id="remember">
+              <label for="remember">Remember me</label>
+            </div>
+            <a href="#" class="forgot-password">Forgot password?</a>
+          </div>
+          
+          <div id="errorMessage" class="error-message"></div>
+          
+          <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+        
+        <div class="footer">
+          Don't have an account? <a href="signup.html">Sign up</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    // Import the functions you need from the SDKs
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, setPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+
+    // Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyAPgTkRSRIX4oV7KVAuQy6BAxuL_FUy5fg",
+        authDomain: "financeflow-7c56f.firebaseapp.com",
+        projectId: "financeflow-7c56f",
+        storageBucket: "financeflow-7c56f.firebasestorage.app",
+        messagingSenderId: "346056971752",
+        appId: "1:346056971752:web:05046597fee7d98cd4c05d",
+        measurementId: "G-XZCX46G32L"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const auth = getAuth(app);
+
+    // DOM elements
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const rememberCheckbox = document.getElementById('remember');
+    const errorMessageElement = document.getElementById('errorMessage');
+    const togglePasswordButton = document.getElementById('togglePassword');
+    const loadingElement = document.getElementById('loading');
+
+    // Check if user is already logged in
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            // User is signed in, redirect to dashboard
+            window.location.href = 'dashboard.html';
+        } else {
+            // Hide loading screen
+            loadingElement.style.display = 'none';
+        }
+    });
+
+    // Toggle password visibility
+    togglePasswordButton.addEventListener('click', () => {
+        const type = passwordInput.type === 'password' ? 'text' : 'password';
+        passwordInput.type = type;
+    });
+
+    // Map Firebase error codes to friendly messages
+    const getErrorMessage = (errorCode) => {
+        switch (errorCode) {
+            case 'auth/invalid-email':
+                return 'Invalid email format. Please check your email.';
+            case 'auth/user-not-found':
+                return 'No account found with this email. Please sign up.';
+            case 'auth/wrong-password':
+                return 'Incorrect password. Try again.';
+            case 'auth/too-many-requests':
+                return 'Too many failed attempts. Please try again later.';
+            case 'auth/network-request-failed':
+                return 'Network error. Please check your connection.';
+            default:
+                return 'Login failed. Please check your credentials.';
+        }
+    };
+
+    // Login form submission
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const email = emailInput.value;
+        const password = passwordInput.value;
+        const remember = rememberCheckbox.checked;
+
+        // Clear previous error
+        errorMessageElement.style.display = 'none';
+
+        try {
+            // Set persistence based on remember me checkbox
+            const persistence = remember ? browserLocalPersistence : browserSessionPersistence;
+            await setPersistence(auth, persistence);
+
+            // Show loading
+            loadingElement.style.display = 'flex';
+
+            // Sign in with email and password
+            await signInWithEmailAndPassword(auth, email, password);
+
+            // Redirect to dashboard
+            window.location.href = 'dashboard.html';
+
+        } catch (error) {
+            // Hide loading
+            loadingElement.style.display = 'none';
+
+            // Display friendly error message
+            const friendlyMessage = getErrorMessage(error.code);
+            errorMessageElement.textContent = friendlyMessage;
+            errorMessageElement.style.display = 'block';
+        }
+    });
+  </script>
+</body>
+</html>
