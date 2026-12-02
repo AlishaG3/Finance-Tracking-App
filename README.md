@@ -1,18 +1,3 @@
-# FBLA Coding & Programming 2024–2025 Submission
-
-## 🚀 Project Overview
-
-This repository contains the official submission for the **2024–25 FBLA Coding & Programming** event.
-
-Developed by:
-- **Siddhesh Nikam**
-- **Cindy Yang**
-- **Alisha Goyal**
-
-Representing **Tesla STEM High School**.
-
----
-
 ## 🖥️ Frontend Technologies Used
 
 - **HTML** – Provides the structure and content of the web pages.
@@ -55,7 +40,3 @@ Representing **Tesla STEM High School**.
 
 - **Figma** – wireframing, layout design  
 - **Canva** – graphic design elements and visual assets  
-
----
-
-> © 2025 — Tesla STEM High School FBLA. All rights reserved.
