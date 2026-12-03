@@ -249,7 +249,7 @@
         const MODEL_ID = "llama3-8b-8192";
         
         // API endpoint
-        const API_URL = "https://api.groq.com/openai/v1/chat/completions";
+        const API_URL = "/api/chat";
         
         // Data structures to store info for the ai
         const financialSummary = { income: 0, expenses: 0, balance: 0 }
@@ -580,7 +580,6 @@
                         method: "POST",
                         headers: {
                             "Content-Type": "application/json",
-                            "Authorization": `Bearer ${GROQ_API_KEY}`
                         },
                         body: JSON.stringify({
                             model: MODEL_ID,
